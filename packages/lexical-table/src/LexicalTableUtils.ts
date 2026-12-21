@@ -804,20 +804,15 @@ export function $deleteTableColumnAtSelection(): void {
       }
     }
   }
+  // Move the selection to the column after the deleted ones, or to the one
+  // before them when they were the last columns of the table.
   const focusRowMap = gridMap[focusStartRow];
-  const nextColumn =
-    anchorStartColumn > focusStartColumn
-      ? focusRowMap[anchorStartColumn + anchorCell.__colSpan]
-      : focusRowMap[focusStartColumn + focusCell.__colSpan];
+  const nextColumn = focusRowMap[endColumn + 1];
   if (nextColumn !== undefined) {
     const {cell} = nextColumn;
     $moveSelectionToCell(cell);
   } else {
-    const previousRow =
-      focusStartColumn < anchorStartColumn
-        ? focusRowMap[focusStartColumn - 1]
-        : focusRowMap[anchorStartColumn - 1];
-    const {cell} = previousRow;
+    const {cell} = focusRowMap[startColumn - 1];
     $moveSelectionToCell(cell);
   }
   const colWidths = grid.getColWidths();
